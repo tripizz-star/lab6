@@ -1,0 +1,253 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram name="Регистрация нового пользователя" id="user-registration">
+    <mxGraphModel dx="1258" dy="1082" grid="1" gridSize="20" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool-user" parent="1" style="swimlane;startSize=40;horizontal=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Пользователь" vertex="1">
+          <mxGeometry height="200" width="1520" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pool-system" parent="1" style="swimlane;startSize=40;horizontal=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="Веб-платформа (система)" vertex="1">
+          <mxGeometry height="300" width="1520" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="pool-email" parent="1" style="swimlane;startSize=40;horizontal=0;fillColor=#fff2cc;strokeColor=#d6b656;" value="Email-сервер" vertex="1">
+          <mxGeometry height="180" width="1520" x="40" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="pool-social" parent="1" style="swimlane;startSize=40;horizontal=0;fillColor=#f8cecc;strokeColor=#b85450;" value="Социальная сеть" vertex="1">
+          <mxGeometry height="160" width="1520" x="40" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="start-event" parent="1" style="start;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Пользователь&#xa;нажал &quot;Регистрация&quot;" vertex="1">
+          <mxGeometry height="60" width="70" x="100" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="method-gateway" parent="1" style="gateway;fillColor=#d5e8d4;strokeColor=#82b366;" value="Способ&#xa;регистрации?" vertex="1">
+          <mxGeometry height="40" width="50" x="240" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-start-gateway" edge="1" parent="1" source="start-event" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="method-gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="email-reg-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;" value="Регистрация по email" vertex="1">
+          <mxGeometry height="30" width="150" x="360" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-email" edge="1" parent="1" source="method-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="enter-email-data" value="email">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="enter-email-data" parent="1" style="user;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Ввести email&#xa;и пароль" vertex="1">
+          <mxGeometry height="60" width="130" x="350" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="validate-email" parent="1" style="service;fillColor=#d5e8d4;strokeColor=#82b366;" value="Проверить&#xa;формат email" vertex="1">
+          <mxGeometry height="60" width="130" x="560" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-validate" edge="1" parent="1" source="enter-email-data" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="validate-email">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="valid-email-gateway" parent="1" style="gateway;fillColor=#d5e8d4;strokeColor=#82b366;" value="Email&#xa;корректен?" vertex="1">
+          <mxGeometry height="40" width="50" x="760" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-validgateway" edge="1" parent="1" source="validate-email" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="valid-email-gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="email-invalid" parent="1" style="service;fillColor=#f8cecc;strokeColor=#b85450;" value="Показать ошибку&#xa;(некорректный email)" vertex="1">
+          <mxGeometry height="60" width="150" x="880" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-email-invalid" edge="1" parent="1" source="valid-email-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="email-invalid" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-back-to-email" edge="1" parent="1" source="email-invalid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;" target="enter-email-data">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="390" />
+              <mxPoint x="955" y="350" />
+              <mxPoint x="415" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="check-unique" parent="1" style="service;fillColor=#d5e8d4;strokeColor=#82b366;" value="Проверить&#xa;уникальность email" vertex="1">
+          <mxGeometry height="60" width="140" x="880" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-email-valid" edge="1" parent="1" source="valid-email-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="check-unique" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="unique-gateway" parent="1" style="gateway;fillColor=#d5e8d4;strokeColor=#82b366;" value="Email&#xa;уникален?" vertex="1">
+          <mxGeometry height="40" width="50" x="1100" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-unique" edge="1" parent="1" source="check-unique" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="unique-gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="email-exists" parent="1" style="service;fillColor=#fff2cc;strokeColor=#d6b656;" value="Предложить&#xa;войти или&#xa;восстановить пароль" vertex="1">
+          <mxGeometry height="70" width="150" x="1080" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-email-exists" edge="1" parent="1" source="unique-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="email-exists" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-exists-to-end" edge="1" parent="1" source="email-exists" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="end-email-failed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="end-email-failed" parent="1" style="end;fillColor=#f8cecc;strokeColor=#b85450;" value="Регистрация&#xa;не завершена" vertex="1">
+          <mxGeometry height="60" width="70" x="1100" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="send-email" parent="1" style="send;fillColor=#fff2cc;strokeColor=#d6b656;" value="Отправить письмо&#xa;с подтверждением" vertex="1">
+          <mxGeometry height="60" width="150" x="1220" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-send-email" edge="1" parent="1" source="unique-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="send-email" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="server-send" parent="1" style="service;fillColor=#fff2cc;strokeColor=#d6b656;" value="Сформировать и&#xa;отправить письмо" vertex="1">
+          <mxGeometry height="60" width="150" x="1220" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-server" edge="1" parent="1" source="send-email" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;" target="server-send">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wait-confirm" parent="1" style="user;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Ожидание подтверждения&#xa;email (ссылка в письме)" vertex="1">
+          <mxGeometry height="60" width="170" x="1220" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-wait-confirm" edge="1" parent="1" source="send-email" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="wait-confirm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="confirm-gateway" parent="1" style="gateway;fillColor=#d5e8d4;strokeColor=#82b366;" value="Email&#xa;подтверждён?" vertex="1">
+          <mxGeometry height="40" width="50" x="1420" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-confirmgateway" edge="1" parent="1" source="wait-confirm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="confirm-gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="resend-email" parent="1" style="service;fillColor=#fff2cc;strokeColor=#d6b656;" value="Повторно отправить&#xa;письмо" vertex="1">
+          <mxGeometry height="60" width="150" x="1300" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-resend" edge="1" parent="1" source="confirm-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="resend-email" value="нет (повтор)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-resend-loop" edge="1" parent="1" source="resend-email" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;" target="wait-confirm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1375" y="290" />
+              <mxPoint x="1375" y="370" />
+              <mxPoint x="1305" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="activate-account" parent="1" style="service;fillColor=#d5e8d4;strokeColor=#82b366;" value="Активировать&#xa;аккаунт" vertex="1">
+          <mxGeometry height="60" width="130" x="1220" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-activate" edge="1" parent="1" source="confirm-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="activate-account" value="да">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1445" y="320" />
+              <mxPoint x="1445" y="230" />
+              <mxPoint x="1350" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="welcome-email" parent="1" style="send;fillColor=#fff2cc;strokeColor=#d6b656;" value="Отправить&#xa;приветственное письмо" vertex="1">
+          <mxGeometry height="60" width="150" x="1400" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-welcome" edge="1" parent="1" source="activate-account" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="welcome-email">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="social-reg-label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;" value="Регистрация через соцсеть" vertex="1">
+          <mxGeometry height="30" width="180" x="360" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-social" edge="1" parent="1" source="method-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="redirect-social" value="соцсеть">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="265" y="800" />
+              <mxPoint x="350" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="redirect-social" parent="1" style="service;fillColor=#d5e8d4;strokeColor=#82b366;" value="Перенаправить&#xa;на страницу входа&#xa;в соцсеть" vertex="1">
+          <mxGeometry height="70" width="150" x="350" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="social-login" parent="1" style="user;fillColor=#f8cecc;strokeColor=#b85450;" value="Авторизоваться&#xa;в соцсети" vertex="1">
+          <mxGeometry height="60" width="140" x="560" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-sociallogin" edge="1" parent="1" source="redirect-social" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="social-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="social-success-gateway" parent="1" style="gateway;fillColor=#f8cecc;strokeColor=#b85450;" value="Успешный&#xa;вход?" vertex="1">
+          <mxGeometry height="40" width="50" x="760" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-socialgateway" edge="1" parent="1" source="social-login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="social-success-gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="social-failed" parent="1" style="service;fillColor=#f8cecc;strokeColor=#b85450;" value="Показать ошибку&#xa;(повторить или&#xa;выбрать email)" vertex="1">
+          <mxGeometry height="70" width="150" x="880" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-social-failed" edge="1" parent="1" source="social-success-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="social-failed" value="нет">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-back-to-method" edge="1" parent="1" source="social-failed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;" target="method-gateway">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="720" />
+              <mxPoint x="955" y="690" />
+              <mxPoint x="265" y="690" />
+              <mxPoint x="265" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="get-social-data" parent="1" style="service;fillColor=#f8cecc;strokeColor=#b85450;" value="Получить данные&#xa;из соцсети" vertex="1">
+          <mxGeometry height="60" width="140" x="880" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-social-success" edge="1" parent="1" source="social-success-gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="get-social-data" value="да">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="create-social-account" parent="1" style="service;fillColor=#d5e8d4;strokeColor=#82b366;" value="Создать аккаунт&#xa;на платформе" vertex="1">
+          <mxGeometry height="60" width="150" x="1080" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-create" edge="1" parent="1" source="get-social-data" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="create-social-account">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="welcome-social" parent="1" style="send;fillColor=#fff2cc;strokeColor=#d6b656;" value="Отправить&#xa;приветственное письмо" vertex="1">
+          <mxGeometry height="60" width="150" x="1280" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-welcome-social" edge="1" parent="1" source="create-social-account" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="welcome-social">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="parallel-join-final" parent="1" style="gateway;fillColor=#d5e8d4;strokeColor=#82b366;" value="+" vertex="1">
+          <mxGeometry height="40" width="50" x="1460" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-welcome-to-join" edge="1" parent="1" source="welcome-email" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="parallel-join-final">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-socialwelcome-to-join" edge="1" parent="1" source="welcome-social" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="parallel-join-final">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="end-success" parent="1" style="end;fillColor=#d5e8d4;strokeColor=#82b366;" value="Регистрация&#xa;успешно завершена" vertex="1">
+          <mxGeometry height="60" width="80" x="1480" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-to-finalend" edge="1" parent="1" source="parallel-join-final" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="end-success">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="swimlane;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Условные обозначения" vertex="1">
+          <mxGeometry height="180" width="500" x="40" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-start" parent="1" style="start;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Старт" vertex="1">
+          <mxGeometry height="40" width="40" x="80" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-end" parent="1" style="end;fillColor=#d5e8d4;strokeColor=#82b366;" value="Конец" vertex="1">
+          <mxGeometry height="40" width="40" x="160" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-gateway" parent="1" style="gateway;fillColor=#fff2cc;strokeColor=#d6b656;" value="Шлюз" vertex="1">
+          <mxGeometry height="40" width="40" x="240" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-service" parent="1" style="service;fillColor=#d5e8d4;strokeColor=#82b366;" value="Задача" vertex="1">
+          <mxGeometry height="40" width="60" x="320" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-user" parent="1" style="user;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Пользователь" vertex="1">
+          <mxGeometry height="40" width="60" x="420" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-send" parent="1" style="send;fillColor=#f8cecc;strokeColor=#b85450;" value="Отправка" vertex="1">
+          <mxGeometry height="40" width="60" x="80" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-dashed" parent="1" style="text;html=1;strokeColor=#666666;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" value="Возврат /&#xa;сообщение" vertex="1">
+          <mxGeometry height="40" width="100" x="180" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-dashed-line" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;dashed=1;strokeColor=#666666;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="290" y="1040" as="sourcePoint" />
+            <mxPoint x="330" y="1040" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
